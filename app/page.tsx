@@ -1,0 +1,145 @@
+import Image from 'next/image'
+import { Contact } from '@/components/Contact'
+import { Footer } from '@/components/Footer'
+import { Header } from '@/components/Header'
+import { GitHub, LinkedIn } from '@/components/Icons'
+import { Palette } from '@/components/Palette'
+import { Projects } from '@/components/Projects'
+import { RepoExplorer } from '@/components/RepoExplorer'
+import { Toast } from '@/components/Toast'
+import { Tour } from '@/components/Tour'
+import { Trace } from '@/components/Trace'
+import { career, featured, profile, skills } from '@/lib/content'
+import { getRepos } from '@/lib/github'
+import { formatRange } from '@/lib/time'
+
+// Rebuild the page at most every 6 hours so the GitHub list stays fresh.
+export const revalidate = 21600
+
+const kindColor = { education: 'var(--teal)', work: 'var(--amber)', now: 'var(--cobalt)' } as const
+
+export default async function Home() {
+  const { repos, live } = await getRepos()
+
+  return (
+    <>
+      <Header />
+      <main id="main">
+        <section className="hero" id="top">
+          <div className="wrap">
+            <div className="hero-top">
+              <div>
+                <p className="status">{profile.status}</p>
+                <h1>Backend systems that hold up, and AI agents that show their work.</h1>
+                <p className="lede">
+                  I&apos;m <strong>{profile.fullName}</strong>, a software engineer and M.S. Computer Science student at
+                  Arizona State University. I&apos;ve shipped cloud-native banking microservices used in 130+ countries, and
+                  now build agentic systems that are checked by code rather than trusted by default.
+                </p>
+                <div className="hero-actions">
+                  <a className="btn" href="#projects">See projects</a>
+                  <a className="btn ghost" href="#contact">Get in touch</a>
+                  <a className="icon-btn" href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub">
+                    <GitHub />
+                  </a>
+                  <a className="icon-btn" href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+                    <LinkedIn />
+                  </a>
+                </div>
+              </div>
+              <div className="hero-side">
+                <div className="portrait">
+                  <Image src="/images/prem.jpeg" alt="Portrait of Prem Pagare" width={400} height={452} priority />
+                </div>
+                <dl className="facts">
+                  <div>
+                    <dt>Now</dt>
+                    <dd>M.S. CS, Arizona State, graduating May 2027</dd>
+                  </div>
+                  <div>
+                    <dt>Before</dt>
+                    <dd>EdgeVerve (Infosys), core banking platform</dd>
+                  </div>
+                  <div>
+                    <dt>Based in</dt>
+                    <dd>{profile.location}</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+            <Trace />
+          </div>
+        </section>
+
+        <section id="work" aria-labelledby="work-title">
+          <div className="wrap">
+            <div className="section-head">
+              <h2 id="work-title">Career</h2>
+              <p>Four years of computer science in India, a year modernizing core banking at EdgeVerve, and now graduate school at ASU.</p>
+            </div>
+            <ol className="career-list" reversed>
+              {[...career].reverse().map((c) => (
+                <li key={c.id} id={`career-${c.id}`} className="career-item">
+                  <div className="career-when" style={{ ['--c' as string]: kindColor[c.kind] }}>
+                    <div>{formatRange(c.start, c.end)}</div>
+                    <div className="kind">{c.kind === 'work' ? 'Work' : 'School'}</div>
+                  </div>
+                  <div>
+                    <h3>{c.title}</h3>
+                    <p className="career-org">{c.org}, {c.place}</p>
+                    <p className="career-summary">{c.summary}</p>
+                    <ul className="career-points">
+                      {c.points.map((p) => <li key={p}>{p}</li>)}
+                    </ul>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section id="projects" aria-labelledby="projects-title">
+          <div className="wrap">
+            <div className="section-head">
+              <h2 id="projects-title">Projects</h2>
+              <p>Agentic AI, distributed backends, research and a few early favorites. Each one shows the path its data takes.</p>
+            </div>
+            <Projects />
+            <div id="repos">
+              <RepoExplorer repos={repos} live={live} featured={featured.map((f) => f.repo)} />
+            </div>
+          </div>
+        </section>
+
+        <section id="skills" aria-labelledby="skills-title">
+          <div className="wrap">
+            <div className="section-head">
+              <h2 id="skills-title">Skills</h2>
+              <p>The tools I reach for, grouped by the kind of problem they solve.</p>
+            </div>
+            <div className="skills-grid">
+              {skills.map((s) => (
+                <div key={s.area}>
+                  <h3>{s.area}</h3>
+                  <p className="note">{s.note}</p>
+                  <ul>{s.items.map((i) => <li key={i}>{i}</li>)}</ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" aria-labelledby="contact-title">
+          <div className="wrap">
+            <span id="contact-title" className="sr-only">Contact</span>
+            <Contact />
+          </div>
+        </section>
+      </main>
+      <Footer />
+      <Tour />
+      <Palette />
+      <Toast />
+    </>
+  )
+}
