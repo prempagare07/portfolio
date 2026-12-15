@@ -32,7 +32,7 @@ See `.env.example`. Both are optional.
 |---|---|
 | `GITHUB_TOKEN` | Raises the GitHub API rate limit for the repo list. A fine-grained token with public read access is enough. |
 | `NEXT_PUBLIC_WEB3FORMS_KEY` | Contact form key. Defaults to the key the old site used. |
-| `NEXT_PUBLIC_SITE_URL` | Canonical URL for social previews, for example `https://prempagare.vercel.app`. |
+| `NEXT_PUBLIC_SITE_URL` | Canonical URL for social previews, for example `https://portfolio-black-six-fp8yw5hirs.vercel.app`. |
 
 ## Deploy (Vercel)
 
@@ -49,3 +49,7 @@ The snapshot only matters when GitHub is unreachable during a build.
 ```bash
 curl -s "https://api.github.com/users/prempagare07/repos?per_page=100&sort=pushed" > lib/repos-snapshot.json
 ```
+
+## Old GitHub Pages address
+
+`index.html` at the repo root is only for GitHub Pages: it redirects `prempagare07.github.io/portfolio` to the Vercel site. Next.js does not use it. Update the URL in it if the Vercel domain changes.
