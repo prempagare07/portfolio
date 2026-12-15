@@ -11,6 +11,7 @@ const kindColor = { education: 'var(--teal)', work: 'var(--amber-bar)' } as cons
 // Project spans nested under the current degree. Dates are approximate (from commit activity).
 const children: Row[] = [
   { label: 'margin', sub: ' LA Hacks win', start: '2026-04', end: '2026-05', color: 'var(--cobalt)', href: '#project-margin', depth: 2 },
+  { label: 'BYTE', sub: ' award', start: '2026-08', end: '2026-12', color: 'var(--cobalt)', href: '#project-Adaptive-Context-for-LLM-Based-Software-Debugging', depth: 2 },
   { label: 'soc-triage-agent', start: '2026-09', end: '2026-12', color: 'var(--cobalt)', href: '#project-soc-triage-agent', depth: 2 },
   { label: 'way-out', start: '2026-11', end: '2026-12', color: 'var(--cobalt)', href: '#project-way-out', depth: 2 },
 ]

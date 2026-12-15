@@ -1,10 +1,14 @@
 'use client'
 import Image from 'next/image'
+import { useCallback, useState } from 'react'
+import { useRevealOnHash } from '@/lib/reveal'
 import { featured, projectId, type Project } from '@/lib/content'
 import { GITHUB_USER } from '@/lib/github'
-import { External, GitHub } from './Icons'
+import { Chevron, External, GitHub } from './Icons'
 
 const SHOWCASE = 3
+/** Cards shown before the gallery is expanded. */
+const PREVIEW = 3
 
 function Links({ p }: { p: Project }) {
   return (
@@ -44,9 +48,15 @@ function Media({ p, sizes, priority }: { p: Project; sizes: string; priority?: b
   )
 }
 
+const showcase = featured.slice(0, SHOWCASE)
+const rest = featured.slice(SHOWCASE)
+const hiddenIds = new Set(rest.slice(PREVIEW).map(projectId))
+const match = (h: string) => hiddenIds.has(h)
+
 export function Projects() {
-  const showcase = featured.slice(0, SHOWCASE)
-  const rest = featured.slice(SHOWCASE)
+  const [all, setAll] = useState(false)
+  const reveal = useCallback(() => setAll(true), [])
+  useRevealOnHash(match, reveal)
   return (
     <div data-tour="projects">
       <ul className="showcase">
@@ -61,6 +71,7 @@ export function Projects() {
               </p>
               <h3>{p.title}</h3>
               <p className="pitch">{p.pitch}</p>
+              {p.role && <p className="role"><strong>My role.</strong> {p.role}</p>}
               <Flow steps={p.flow} />
               <p className="stack">{p.stack.join(', ')}</p>
               <Links p={p} />
@@ -70,7 +81,7 @@ export function Projects() {
       </ul>
       <ul className="card-grid">
         {rest.map((p) => (
-          <li key={projectId(p)} id={projectId(p)} className="card">
+          <li key={projectId(p)} id={projectId(p)} className="card" hidden={!all && hiddenIds.has(projectId(p))}>
             <Media p={p} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" />
             <div className="card-body">
               <p className="meta">
@@ -80,12 +91,21 @@ export function Projects() {
               </p>
               <h3>{p.title}</h3>
               <p className="pitch">{p.pitch}</p>
+              {p.role && <p className="role"><strong>My role.</strong> {p.role}</p>}
               <p className="stack">{p.stack.join(', ')}</p>
               <Links p={p} />
             </div>
           </li>
         ))}
       </ul>
+      {rest.length > PREVIEW && (
+        <div className="gallery-more">
+          <button type="button" className="btn ghost" aria-expanded={all} onClick={() => setAll((v) => !v)}>
+            {all ? 'Show fewer projects' : `Show all ${featured.length} projects`}
+            <Chevron />
+          </button>
+        </div>
+      )}
     </div>
   )
 }

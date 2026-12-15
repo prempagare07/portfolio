@@ -80,7 +80,7 @@ export const career: Span[] = [
     tags: ['Agentic AI', 'NLP', 'Statistical ML', 'Cloud computing'],
     points: [
       'Coursework: Agentic AI, NLP, Statistical Machine Learning, Data Mining, Cloud Computing, Data Processing at Scale.',
-      'Built a SOC alert-triage agent that must defend each verdict with quoted log evidence (Agentic AI capstone).',
+      'Agentic AI capstone: led the team that built BYTE (Best Project Presentation Award), and acted as stakeholder for a second team building my SOC alert-triage agent proposal.',
     ],
   },
   {
@@ -133,12 +133,26 @@ export type Project = {
   flow: string[]
   stack: string[]
   demo?: string
+  /** What Prem did, when the project was a team effort. */
+  role?: string
   /** Real screenshots set ui: true. Photos come from Unsplash. */
   image: { src: string; alt: string; ui?: boolean }
 }
 
 /** Hand-written highlights. Everything else on GitHub is listed live below these. */
 export const featured: Project[] = [
+  {
+    repo: 'Adaptive-Context-for-LLM-Based-Software-Debugging',
+    image: { src: 'https://images.unsplash.com/photo-1518773553398-650c184e0bb3', alt: 'A monitor showing source code' },
+    award: 'Best Project Presentation, ASU CSE 598 Agentic AI',
+    title: 'BYTE: adaptive context for LLM debugging',
+    year: '2026',
+    kind: 'Context engineering and hybrid RAG',
+    pitch: 'Static RAG debuggers pull code once and hope the bug is in there. BYTE is a LangGraph agent that engineers its own context: it blends BM25 keyword search, ChromaDB semantic search, exact symbol lookup and call-graph prefetch, goes looking for the code it is missing, stays inside a token budget, and runs the real tests to prove each fix. Same model, same real open-source bugs: the static baseline fixed 0 of 6, BYTE fixed 4.',
+    role: 'Led the team and built the agent\'s core: the tool-calling loop, the fix check that runs failing and related tests and feeds failures back, a small-model-investigates, large-model-fixes setup that solved a multi-file bug with about 3.7x fewer tokens, and the evaluation against the baseline.',
+    flow: ['Hybrid retrieval', 'Ask for missing code', 'Compress and pack to budget', 'Propose fix', 'Run tests and retry'],
+    stack: ['Python', 'LangGraph', 'BM25', 'ChromaDB', 'Call-graph analysis', 'pytest', 'Token budgeting'],
+  },
   {
     repo: 'way-out',
     image: { src: 'https://images.unsplash.com/photo-1615092296061-e2ccfeb2f3d6', alt: 'Wildfire burning across a hillside at dusk' },
@@ -148,16 +162,6 @@ export const featured: Project[] = [
     pitch: 'Finds people who cannot leave a wildfire evacuation zone on their own and matches each one with a neighbor\'s car or an agency van. A voice agent calls every home at once, and Claude turns each call into a structured ride request, with a rule parser as fallback.',
     flow: ['Zone goes to SET', 'Call every home', 'Live census', 'Plan pickups by fire deadline', 'Driver accepts'],
     stack: ['Python', 'FastAPI', 'MongoDB Atlas', 'Next.js', 'deck.gl', 'Claude', 'Vercel', 'Render'],
-  },
-  {
-    repo: 'soc-triage-agent',
-    image: { src: 'https://images.unsplash.com/photo-1662638600476-d563fffbb072', alt: 'A desk with several monitors in a dark operations room' },
-    title: 'SOC alert-triage agent',
-    year: '2026',
-    kind: 'Agentic AI',
-    pitch: 'A tier-1 security analyst agent for Windows endpoint alerts. It decides malicious or benign, maps the MITRE ATT&CK tactic, and must defend its call with quoted log evidence before anything is escalated.',
-    flow: ['Enrich', 'Decide', 'Defend with evidence', 'Verify in code', 'Human-approved action'],
-    stack: ['Python', 'LLM tool use', 'Sysmon', 'MITRE ATT&CK', 'Evaluation harness'],
   },
   {
     repo: 'margin',
@@ -171,14 +175,15 @@ export const featured: Project[] = [
     stack: ['Python', 'LangGraph', 'FastAPI', 'Fetch.ai uAgents', 'Google APIs', 'Stripe'],
   },
   {
-    repo: 'Adaptive-Context-for-LLM-Based-Software-Debugging',
-    image: { src: 'https://images.unsplash.com/photo-1518773553398-650c184e0bb3', alt: 'A monitor showing source code' },
-    title: 'Adaptive context for LLM debugging',
+    repo: 'soc-triage-agent',
+    image: { src: 'https://images.unsplash.com/photo-1662638600476-d563fffbb072', alt: 'A desk with several monitors in a dark operations room' },
+    title: 'SOC alert-triage agent',
     year: '2026',
-    kind: 'LLM research',
-    pitch: 'Replaces fixed top-K retrieval with an iterative loop that grows context only when evidence is missing, compresses code in four levels and packs it under a token budget. Ships a benchmark that generates thousands of bug cases.',
-    flow: ['Retrieve', 'Compress', 'Sequence callers first', 'Pack to budget', 'Ask for more'],
-    stack: ['Python', 'pytest', 'Call-graph analysis', 'Benchmarking'],
+    kind: 'Agentic AI, as stakeholder',
+    pitch: 'A tier-1 security analyst agent for Windows alerts from real attack logs. It maps each alert to a MITRE ATT&CK tactic, sets severity through a fixed policy, backs every claim with quoted evidence and leaves containment to a human.',
+    role: 'My proposal, built by another capstone team with me as the stakeholder: I ran the meetings, set scope and success metrics, reviewed their PRs and milestone reports, and gave feedback.',
+    flow: ['Enrich', 'Decide', 'Defend with evidence', 'Verify in code', 'Human-approved action'],
+    stack: ['Python', 'LLM tool use', 'Sysmon', 'MITRE ATT&CK', 'Evaluation harness'],
   },
   {
     repo: 'jobpilot',

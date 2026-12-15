@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { Career } from '@/components/Career'
 import { Contact } from '@/components/Contact'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
@@ -15,8 +16,6 @@ import { duration, formatRange } from '@/lib/time'
 
 // Rebuild the page at most every 6 hours so the GitHub list stays fresh.
 export const revalidate = 21600
-
-const kindColor = { education: 'var(--teal)', work: 'var(--amber)' } as const
 
 export default async function Home() {
   const { repos, live } = await getRepos()
@@ -110,46 +109,7 @@ export default async function Home() {
               <h2 id="work-title">Career</h2>
               <p>A computer science degree in India, three years shipping production microservices at EdgeVerve, and now multi-agent LLM research and AWS teaching at Arizona State University.</p>
             </div>
-            <ol className="career-list" reversed>
-              {career.map((c) => (
-                <li key={c.id} id={`career-${c.id}`} className="career-item" style={{ ['--c' as string]: kindColor[c.kind] }}>
-                  <div className="career-rail" aria-hidden="true">
-                    <span className={`org-logo${c.logo.wide ? ' wide' : ''}${c.logo.full ? ' full' : ''}`}>
-                      <Image src={c.logo.src} alt="" width={96} height={96} />
-                    </span>
-                  </div>
-                  <div className="career-card">
-                    <div className="career-top">
-                      <div>
-                        <p className="career-when">
-                          <span>{formatRange(c.start, c.end)}</span>
-                          <span className="dot" aria-hidden="true" />
-                          <span>{duration(c.start, c.end)}</span>
-                          {c.end === 'present' && <span className="now-pill">Current</span>}
-                        </p>
-                        <h3>{c.title}</h3>
-                        <p className="career-org">
-                          <span className="sr-only">{c.logo.alt}. </span>
-                          {c.org}, {c.place}
-                        </p>
-                      </div>
-                      <div className="career-metric">
-                        <strong>{c.metric.value}</strong>
-                        <span>{c.metric.label}</span>
-                      </div>
-                    </div>
-                    <p className="career-summary">{c.summary}</p>
-                    <ul className="career-points">
-                      {c.points.map((p) => <li key={p}>{p}</li>)}
-                    </ul>
-                    <ul className="career-tags" aria-label="Tools and topics">
-                      <li className="kind">{c.kind === 'work' ? 'Work' : 'School'}</li>
-                      {c.tags.map((t) => <li key={t}>{t}</li>)}
-                    </ul>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <Career rows={career.map((c) => ({ ...c, range: formatRange(c.start, c.end), dur: duration(c.start, c.end) }))} />
           </div>
         </section>
 
