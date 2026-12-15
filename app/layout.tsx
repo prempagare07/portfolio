@@ -8,7 +8,7 @@ import '@fontsource/ibm-plex-mono/500.css'
 import './globals.css'
 import { profile } from '@/lib/content'
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://prempagare.vercel.app'
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://portfolio-black-six-fp8yw5hirs.vercel.app'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
