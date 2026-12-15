@@ -1,8 +1,8 @@
 export const profile = {
-  name: 'PREM PAGARE',
-  fullName: 'PREM MAHENDRA PAGARE',
+  name: 'Prem Pagare',
+  fullName: 'Prem Mahendra Pagare',
   role: 'Applied AI engineer',
-  focus: 'LLM agents, retrieval and evaluation, on backends built for production',
+  focus: 'LLM agents and agent swarms, retrieval and evaluation, on backends built to be secure and scalable',
   location: 'Tempe, Arizona (open to relocation)',
   status: 'Looking for applied AI and ML engineering internships and co-ops',
   email: 'prem.pagare2000@gmail.com',
@@ -22,6 +22,11 @@ export type Span = {
   end: string // YYYY-MM, or 'present'
   summary: string
   points: string[]
+  /** Organization logo in /public/logos, shown on a white tile. */
+  logo: { src: string; alt: string; wide?: boolean }
+  /** One headline number for the role. */
+  metric: { value: string; label: string }
+  tags: string[]
 }
 
 /** Newest first. */
@@ -35,6 +40,9 @@ export const career: Span[] = [
     start: '2026-05',
     end: 'present',
     summary: 'Teach AWS cloud fundamentals to students preparing for the AWS Certified Cloud Practitioner exam.',
+    logo: { src: '/logos/asu.png', alt: 'Arizona State University logo', wide: true },
+    metric: { value: '60+', label: 'students each week' },
+    tags: ['AWS', 'IAM', 'VPC', 'Lambda', 'DynamoDB', 'CloudWatch'],
     points: [
       'Lead weekly recitations for 60+ students covering IAM, VPC, EC2, Lambda, S3, RDS, DynamoDB and CloudWatch.',
       'Run hands-on labs that deploy full-stack AWS apps, and help students debug real IAM and VPC networking issues.',
@@ -50,6 +58,9 @@ export const career: Span[] = [
     start: '2026-04',
     end: '2026-08',
     summary: 'Built a multi-agent LLM system that explains why business processes fail and what would fix them.',
+    logo: { src: '/logos/asu.png', alt: 'Arizona State University logo', wide: true },
+    metric: { value: '7', label: 'tool-calling APIs' },
+    tags: ['Python', 'LangGraph', 'ReAct', 'Pydantic', 'LLM-as-judge', 'Multi-agent'],
     points: [
       'Designed agents in Python with LangGraph, ReAct and Pydantic, using 7 tool-calling APIs for root-cause analysis, what-if simulation and ranked fixes, evaluated with LLM-as-judge.',
       'Built a stateful digital twin of a real business process from BPIC 2020 event logs, with 5 indexed data stores and anomaly detection, so every agent answer is grounded in real event-log statistics instead of hallucinated.',
@@ -64,6 +75,9 @@ export const career: Span[] = [
     start: '2025-08',
     end: '2027-05',
     summary: 'Research in NLP and multi-agent LLM systems. GPA 4.00.',
+    logo: { src: '/logos/asu.png', alt: 'Arizona State University logo', wide: true },
+    metric: { value: '4.00', label: 'GPA' },
+    tags: ['Agentic AI', 'NLP', 'Statistical ML', 'Cloud computing'],
     points: [
       'Coursework: Agentic AI, NLP, Statistical Machine Learning, Data Mining, Cloud Computing, Data Processing at Scale.',
       'Built a SOC alert-triage agent that must defend each verdict with quoted log evidence (Agentic AI capstone).',
@@ -78,6 +92,9 @@ export const career: Span[] = [
     start: '2022-07',
     end: '2025-08',
     summary: 'Helped move Finacle core banking, used by leading banks in 130+ countries, from a legacy monolith to cloud-native SaaS.',
+    logo: { src: '/logos/infosys.png', alt: 'Infosys logo', wide: true },
+    metric: { value: '63%', label: 'fewer failed deployments' },
+    tags: ['Java', 'Spring Boot', 'Kafka', 'Kubernetes', 'Istio', 'CQRS'],
     points: [
       'Designed 4 RESTful microservices and 2 internal libraries in Java, Clojure and Spring Boot on Docker and Kubernetes, test-first, and secured service traffic with JWT/OAuth2, ABAC and mTLS on an Istio service mesh.',
       'Implemented CQRS and event sourcing on EventStoreDB and Kafka: 99.99% event durability, 30% faster state recovery and immutable audit logs.',
@@ -95,6 +112,9 @@ export const career: Span[] = [
     start: '2018-07',
     end: '2022-05',
     summary: 'Data structures and algorithms, operating systems, distributed systems and computer networks.',
+    logo: { src: '/logos/vnit.png', alt: 'Visvesvaraya National Institute of Technology emblem' },
+    metric: { value: '25,000+', label: 'festival participants' },
+    tags: ['Algorithms', 'Operating systems', 'Distributed systems', 'Networks'],
     points: [
       'Coordinated AXIS, central India\'s largest technical festival, with 30+ events and 25,000+ participants.',
     ],
@@ -279,12 +299,12 @@ export const skills: { area: string; note: string; items: string[] }[] = [
   {
     area: 'Applied AI',
     note: 'Agents that are checked by code, not trusted by default.',
-    items: ['LLM agents and tool calling', 'LangGraph, LangChain, ReAct', 'Multi-agent orchestration', 'RAG and ChromaDB', 'LLM evaluation and LLM-as-judge', 'Pydantic structured output', 'Prompt engineering', 'PyTorch, TensorFlow', 'Federated learning'],
+    items: ['LLM agents and tool calling', 'LangGraph, LangChain, ReAct', 'Agent swarms and multi-agent orchestration', 'Guardrails and prompt-injection defense', 'RAG and ChromaDB', 'LLM evaluation and LLM-as-judge', 'Pydantic structured output', 'Prompt engineering', 'PyTorch, TensorFlow', 'Federated learning'],
   },
   {
     area: 'Backend and distributed systems',
     note: 'The services an AI product actually runs on.',
-    items: ['Python, Java, Go, C/C++, Clojure', 'FastAPI, Spring Boot, Flask', 'Microservices, REST, gRPC, GraphQL', 'Kafka', 'CQRS and event sourcing', 'OAuth2 and JWT', 'PostgreSQL, Redis, MongoDB', 'DynamoDB, EventStoreDB'],
+    items: ['Python, Java, Go, C/C++, Clojure', 'FastAPI, Spring Boot, Flask', 'Microservices, REST, gRPC, GraphQL', 'Kafka and horizontal scaling', 'CQRS and event sourcing', 'OAuth2, JWT, ABAC and mTLS', 'PostgreSQL, Redis, MongoDB', 'DynamoDB, EventStoreDB'],
   },
   {
     area: 'Cloud and DevOps',

@@ -1,4 +1,4 @@
-export const TOUR_KEY = 'pp-tour-v1'
+export const TOUR_KEY = 'pp-tour-v2'
 export type TourOutcome = 'done' | 'skipped'
 
 type StorageLike = { getItem(k: string): string | null; setItem(k: string, v: string): void }
