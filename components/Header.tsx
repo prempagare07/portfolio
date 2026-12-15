@@ -40,7 +40,7 @@ export function Header() {
       <div className="wrap header-row">
         <a className="brand" href="#top" aria-label="Prem Pagare, back to top">
           <span className="logo" aria-hidden="true">PP</span>
-          <span className="brand-name">PREM PAGARE</span>
+          <span className="brand-name">Prem Pagare</span>
         </a>
         <nav className="nav" aria-label="Sections">
           {links.map((l) => (

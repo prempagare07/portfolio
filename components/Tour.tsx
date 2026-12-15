@@ -1,6 +1,7 @@
 'use client'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { EVENTS } from '@/lib/events'
+import { EVENTS, startTour } from '@/lib/events'
+import { Compass } from './Icons'
 import { markTour, nextIndex, shouldOfferTour, type TourOutcome } from '@/lib/tour'
 
 type Step = { target: string; title: string; body: string }
@@ -179,5 +180,15 @@ export function Tour() {
         </div>
       </div>
     </div>
+  )
+}
+
+/** A visible way back into the tour, for people who skipped the first offer. */
+export function TourButton() {
+  return (
+    <button type="button" className="btn outline-light" onClick={startTour}>
+      <Compass size={16} />
+      Take the tour
+    </button>
   )
 }

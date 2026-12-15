@@ -7,11 +7,11 @@ import { Palette } from '@/components/Palette'
 import { Projects } from '@/components/Projects'
 import { RepoExplorer } from '@/components/RepoExplorer'
 import { Toast } from '@/components/Toast'
-import { Tour } from '@/components/Tour'
+import { Tour, TourButton } from '@/components/Tour'
 import { Trace } from '@/components/Trace'
 import { career, featured, profile, skills } from '@/lib/content'
 import { getRepos } from '@/lib/github'
-import { formatRange } from '@/lib/time'
+import { duration, formatRange } from '@/lib/time'
 
 // Rebuild the page at most every 6 hours so the GitHub list stays fresh.
 export const revalidate = 21600
@@ -40,16 +40,17 @@ export default async function Home() {
             <div className="hero-copy">
               <p className="hero-name">{profile.fullName}</p>
               <p className="status">{profile.status}</p>
-              <h1>Applied AI engineer building agents that show their work.</h1>
+              <h1>Applied AI engineer building agent swarms that are secure and scale.</h1>
               <p className="lede">
-                I research NLP and multi-agent LLM systems in my M.S. at Arizona State University, and build LLM agents,
-                retrieval pipelines and evaluation harnesses. Before that I spent three years shipping cloud-native
+                I research NLP and multi-agent LLM systems in my M.S. at Arizona State University, and build agent swarms,
+                retrieval pipelines and evaluation harnesses with guardrails, least-privilege tools and room to scale. Before that I spent three years shipping cloud-native
                 banking services at Infosys, used by banks in 130+ countries, so my agents are checked by code, not
                 trusted by default.
               </p>
               <div className="hero-actions">
                 <a className="btn light" href="#projects">See projects</a>
                 <a className="btn outline-light" href="#contact">Get in touch</a>
+                <TourButton />
                 <a className="icon-btn on-dark" href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub">
                   <GitHub />
                 </a>
@@ -65,7 +66,7 @@ export default async function Home() {
               <dl className="facts">
                 <div>
                   <dt>Focus</dt>
-                  <dd>LLM agents, retrieval, evals</dd>
+                  <dd>Agent swarms, RAG and evals, secure and scalable</dd>
                 </div>
                 <div>
                   <dt>Now</dt>
@@ -111,17 +112,39 @@ export default async function Home() {
             </div>
             <ol className="career-list" reversed>
               {career.map((c) => (
-                <li key={c.id} id={`career-${c.id}`} className="career-item">
-                  <div className="career-when" style={{ ['--c' as string]: kindColor[c.kind] }}>
-                    <div>{formatRange(c.start, c.end)}</div>
-                    <div className="kind">{c.kind === 'work' ? 'Work' : 'School'}</div>
+                <li key={c.id} id={`career-${c.id}`} className="career-item" style={{ ['--c' as string]: kindColor[c.kind] }}>
+                  <div className="career-rail" aria-hidden="true">
+                    <span className={`org-logo${c.logo.wide ? ' wide' : ''}`}>
+                      <Image src={c.logo.src} alt="" width={96} height={96} />
+                    </span>
                   </div>
-                  <div>
-                    <h3>{c.title}</h3>
-                    <p className="career-org">{c.org}, {c.place}</p>
+                  <div className="career-card">
+                    <div className="career-top">
+                      <div>
+                        <p className="career-when">
+                          <span>{formatRange(c.start, c.end)}</span>
+                          <span className="dot" aria-hidden="true" />
+                          <span>{duration(c.start, c.end)}</span>
+                          {c.end === 'present' && <span className="now-pill">Current</span>}
+                        </p>
+                        <h3>{c.title}</h3>
+                        <p className="career-org">
+                          <span className="sr-only">{c.logo.alt}. </span>
+                          {c.org}, {c.place}
+                        </p>
+                      </div>
+                      <div className="career-metric">
+                        <strong>{c.metric.value}</strong>
+                        <span>{c.metric.label}</span>
+                      </div>
+                    </div>
                     <p className="career-summary">{c.summary}</p>
                     <ul className="career-points">
                       {c.points.map((p) => <li key={p}>{p}</li>)}
+                    </ul>
+                    <ul className="career-tags" aria-label="Tools and topics">
+                      <li className="kind">{c.kind === 'work' ? 'Work' : 'School'}</li>
+                      {c.tags.map((t) => <li key={t}>{t}</li>)}
                     </ul>
                   </div>
                 </li>
