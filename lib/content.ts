@@ -1,0 +1,287 @@
+export const profile = {
+  name: 'Prem Pagare',
+  fullName: 'Prem Mahendra Pagare',
+  role: 'Applied AI engineer',
+  focus: 'LLM agents, retrieval and evaluation, on backends built for production',
+  location: 'Tempe, Arizona (open to relocation)',
+  status: 'Looking for applied AI and ML engineering internships and co-ops',
+  email: 'prem.pagare2000@gmail.com',
+  github: 'https://github.com/prempagare07',
+  linkedin: 'https://www.linkedin.com/in/prempagare007/',
+  // Web3Forms keys are public client keys by design. Override with NEXT_PUBLIC_WEB3FORMS_KEY.
+  web3formsKey: process.env.NEXT_PUBLIC_WEB3FORMS_KEY || '07a72588-b1a8-46c3-be2a-74a9446859f3',
+}
+
+export type Span = {
+  id: string
+  kind: 'education' | 'work'
+  title: string
+  org: string
+  place: string
+  start: string // YYYY-MM
+  end: string // YYYY-MM, or 'present'
+  summary: string
+  points: string[]
+}
+
+/** Newest first. */
+export const career: Span[] = [
+  {
+    id: 'aws-teaching',
+    kind: 'work',
+    title: 'Teaching Fellow, AWS Cloud',
+    org: 'ASU Learning Enterprise',
+    place: 'Tempe, Arizona',
+    start: '2026-05',
+    end: 'present',
+    summary: 'Teach AWS cloud fundamentals to students preparing for the AWS Certified Cloud Practitioner exam.',
+    points: [
+      'Lead weekly recitations for 60+ students covering IAM, VPC, EC2, Lambda, S3, RDS, DynamoDB and CloudWatch.',
+      'Run hands-on labs that deploy full-stack AWS apps, and help students debug real IAM and VPC networking issues.',
+      'Grade and give feedback in online cloud systems courses with 200 to 1,000+ learners.',
+    ],
+  },
+  {
+    id: 'visa-research',
+    kind: 'work',
+    title: 'Research Aide',
+    org: 'VISA Research Lab, Arizona State University',
+    place: 'Tempe, Arizona',
+    start: '2026-04',
+    end: '2026-08',
+    summary: 'Built a multi-agent LLM system that explains why business processes fail and what would fix them.',
+    points: [
+      'Designed agents in Python with LangGraph, ReAct and Pydantic, using 7 tool-calling APIs for root-cause analysis, what-if simulation and ranked fixes, evaluated with LLM-as-judge.',
+      'Built a stateful digital twin of a real business process from BPIC 2020 event logs, with 5 indexed data stores and anomaly detection, so every agent answer is grounded in real event-log statistics instead of hallucinated.',
+    ],
+  },
+  {
+    id: 'asu',
+    kind: 'education',
+    title: 'M.S., Computer Science',
+    org: 'Arizona State University',
+    place: 'Tempe, Arizona',
+    start: '2025-08',
+    end: '2027-05',
+    summary: 'Research in NLP and multi-agent LLM systems. GPA 4.00.',
+    points: [
+      'Coursework: Agentic AI, NLP, Statistical Machine Learning, Data Mining, Cloud Computing, Data Processing at Scale.',
+      'Built a SOC alert-triage agent that must defend each verdict with quoted log evidence (Agentic AI capstone).',
+    ],
+  },
+  {
+    id: 'edgeverve',
+    kind: 'work',
+    title: 'Member of Technical Staff',
+    org: 'EdgeVerve Systems (Infosys)',
+    place: 'Bangalore, India',
+    start: '2022-07',
+    end: '2025-08',
+    summary: 'Helped move Finacle core banking, used by leading banks in 130+ countries, from a legacy monolith to cloud-native SaaS.',
+    points: [
+      'Designed 4 RESTful microservices and 2 internal libraries in Java, Clojure and Spring Boot on Docker and Kubernetes, test-first, and secured service traffic with JWT/OAuth2, ABAC and mTLS on an Istio service mesh.',
+      'Implemented CQRS and event sourcing on EventStoreDB and Kafka: 99.99% event durability, 30% faster state recovery and immutable audit logs.',
+      'Cut critical deployment failures by 63% and sped up releases by 25% by automating CI/CD with SAST, SCA and DAST scans and ELK observability (Jenkins, GitHub Actions, Argo CD, Prometheus, Grafana).',
+      'Used AI coding tools (Cursor, Copilot) daily for about 2x productivity, and led peer code reviews and technical docs.',
+      'Mentored 8+ junior engineers, led sprint planning and releases, and earned the "Crusader of the Team" award.',
+    ],
+  },
+  {
+    id: 'vnit',
+    kind: 'education',
+    title: 'B.Tech., Computer Science and Engineering',
+    org: 'Visvesvaraya National Institute of Technology',
+    place: 'Nagpur, India',
+    start: '2018-07',
+    end: '2022-05',
+    summary: 'Data structures and algorithms, operating systems, distributed systems and computer networks.',
+    points: [
+      'Coordinated AXIS, central India\'s largest technical festival, with 30+ events and 25,000+ participants.',
+    ],
+  },
+]
+
+export type Project = {
+  /** GitHub repo name. Omit for work without a public repo, and set id instead. */
+  repo?: string
+  id?: string
+  award?: string
+  title: string
+  year: string
+  kind: string
+  pitch: string
+  flow: string[]
+  stack: string[]
+  demo?: string
+  image?: string
+}
+
+/** Hand-written highlights. Everything else on GitHub is listed live below these. */
+export const featured: Project[] = [
+  {
+    repo: 'way-out',
+    title: 'Way Out',
+    year: '2026',
+    kind: 'Voice AI platform',
+    pitch: 'Finds people who cannot leave a wildfire evacuation zone on their own and matches each one with a neighbor\'s car or an agency van. A voice agent calls every home at once, and Claude turns each call into a structured ride request, with a rule parser as fallback.',
+    flow: ['Zone goes to SET', 'Call every home', 'Live census', 'Plan pickups by fire deadline', 'Driver accepts'],
+    stack: ['Python', 'FastAPI', 'MongoDB Atlas', 'Next.js', 'deck.gl', 'Claude', 'Vercel', 'Render'],
+  },
+  {
+    repo: 'soc-triage-agent',
+    title: 'SOC alert-triage agent',
+    year: '2026',
+    kind: 'Agentic AI',
+    pitch: 'A tier-1 security analyst agent for Windows endpoint alerts. It decides malicious or benign, maps the MITRE ATT&CK tactic, and must defend its call with quoted log evidence before anything is escalated.',
+    flow: ['Enrich', 'Decide', 'Defend with evidence', 'Verify in code', 'Human-approved action'],
+    stack: ['Python', 'LLM tool use', 'Sysmon', 'MITRE ATT&CK', 'Evaluation harness'],
+  },
+  {
+    repo: 'margin',
+    title: 'Margin',
+    year: '2026',
+    kind: 'Multi-agent system',
+    award: 'Winner, LA Hacks 2026',
+    pitch: 'A five-agent AI chief of staff for students. I built the orchestrator that plans the week, triages email and Slack, and sends a daily SMS brief, with every calendar write held for approval.',
+    flow: ['Orchestrator', 'Academic agent', 'Inbox agent', 'Planner agent', 'Approval-first writes'],
+    stack: ['Python', 'LangGraph', 'FastAPI', 'Fetch.ai uAgents', 'Google APIs', 'Stripe'],
+  },
+  {
+    repo: 'Adaptive-Context-for-LLM-Based-Software-Debugging',
+    title: 'Adaptive context for LLM debugging',
+    year: '2026',
+    kind: 'LLM research',
+    pitch: 'Replaces fixed top-K retrieval with an iterative loop that grows context only when evidence is missing, compresses code in four levels and packs it under a token budget. Ships a benchmark that generates thousands of bug cases.',
+    flow: ['Retrieve', 'Compress', 'Sequence callers first', 'Pack to budget', 'Ask for more'],
+    stack: ['Python', 'pytest', 'Call-graph analysis', 'Benchmarking'],
+  },
+  {
+    repo: 'jobpilot',
+    title: 'JobPilot',
+    year: '2026',
+    kind: 'AI automation',
+    pitch: 'AI-powered job application automation: scrapes postings, tailors the resume to each one, fills the forms and submits.',
+    flow: ['Scrape', 'Tailor resume', 'Fill forms', 'Submit'],
+    stack: ['Python', 'LLMs', 'Browser automation'],
+  },
+  {
+    repo: 'Cloudflare_Assignment',
+    title: 'Serverless AI chat assistant',
+    year: '2025',
+    kind: 'LLM app',
+    pitch: 'A real-time chat assistant built entirely on Cloudflare: WebSockets on Workers, conversation memory in Durable Objects and Llama 3.3 70B on Workers AI.',
+    flow: ['Pages UI', 'Worker API', 'Durable Object memory', 'Workers AI'],
+    stack: ['TypeScript', 'Cloudflare Workers', 'Durable Objects', 'Workers AI'],
+  },
+  {
+    id: 'elastic-face-recognition',
+    title: 'Elastic face recognition service',
+    year: '2026',
+    kind: 'ML systems on AWS',
+    pitch: 'A face recognition service that handles 1,000+ concurrent requests at under 3 seconds each, with a custom autoscaler that grows from 0 to 15 EC2 instances and back.',
+    flow: ['Upload', 'SQS queue', 'Autoscaled PyTorch workers', 'Results in DynamoDB'],
+    stack: ['Python', 'Flask', 'PyTorch', 'AWS EC2', 'S3', 'SQS', 'DynamoDB'],
+  },
+  {
+    id: 'federated-learning-iot',
+    title: 'Federated learning on AWS IoT edge',
+    year: '2026',
+    kind: 'Distributed ML',
+    pitch: 'Trained a CNN across 10 distributed edge workers to 97%+ accuracy in 5 rounds, without ever moving the training data to a central server.',
+    flow: ['Edge workers train', 'Send weights over MQTT', 'Aggregate', 'Broadcast new model'],
+    stack: ['Python', 'AWS Greengrass', 'Lambda', 'EC2', 'S3', 'MQTT'],
+  },
+  {
+    repo: 'movie-recommendation-system',
+    title: 'Production-scale movie recommendation',
+    year: '2025',
+    kind: 'ML systems',
+    pitch: 'End-to-end recommender with automated retraining, A/B testing and real-time monitoring over 1M+ interactions.',
+    flow: ['Kafka stream', 'Train', 'A/B test', 'Monitor'],
+    stack: ['Python', 'Kafka', 'Docker', 'MLflow'],
+  },
+  {
+    repo: 'slt-sgd-generalization',
+    title: 'Do generalization bounds track SGD?',
+    year: '2026',
+    kind: 'Research',
+    pitch: 'Trains linear classifiers with projected SGD on MNIST and UCI Adult and checks whether Rademacher and algorithmic-stability bounds follow the measured train-test gap, including under delayed (asynchronous) gradients.',
+    flow: ['Projected SGD', 'Measure gap', 'Rademacher bound', 'Stability bound'],
+    stack: ['Python', 'NumPy', 'LaTeX'],
+  },
+  {
+    repo: 'Urban-Flood-Mitigation',
+    title: 'Urban flood mitigation',
+    year: '2025',
+    kind: 'Geospatial ML',
+    pitch: 'Flood-risk prediction with a deep neural network and random forest over QGIS layers, at 82% accuracy.',
+    flow: ['QGIS layers', 'Features', 'DNN and random forest', 'Risk map'],
+    stack: ['Python', 'QGIS', 'scikit-learn'],
+  },
+  {
+    repo: 'Expense-Tracker-Prod',
+    title: 'ASU expense tracker',
+    year: '2026',
+    kind: 'Frontend',
+    pitch: 'A production-grade single-page expense tracker for ASU students with multi-user profiles, monthly budgets and D3 analytics, all stored in the browser.',
+    flow: ['Add expense', 'Budget check', 'D3 analytics'],
+    stack: ['React 18', 'Vite', 'D3.js', 'Context API'],
+  },
+  {
+    repo: 'Pathfinding-Visualizer-master',
+    title: 'Pathfinding visualizer',
+    year: '2021',
+    kind: 'Algorithms',
+    pitch: 'Watch Dijkstra, A* and best-first search explore a grid side by side.',
+    flow: ['Draw walls', 'Pick algorithm', 'Animate search'],
+    stack: ['JavaScript'],
+    demo: 'https://practical-benz-8a0ad1.netlify.app/',
+    image: '/images/pathfinder.png',
+  },
+  {
+    repo: 'SortingVisualizer-master',
+    title: 'Sorting visualizer',
+    year: '2021',
+    kind: 'Algorithms',
+    pitch: 'Animated comparison of classic sorting algorithms.',
+    flow: ['Shuffle', 'Pick algorithm', 'Animate swaps'],
+    stack: ['JavaScript'],
+    demo: 'https://wonderful-ptolemy-bed097.netlify.app/',
+    image: '/images/sorting.png',
+  },
+  {
+    repo: 'SocialMedia-Productivity_App-master',
+    title: 'SocioProd',
+    year: '2021',
+    kind: 'Full-stack',
+    pitch: 'A productivity and social app with authentication, protected routes and deadline tracking.',
+    flow: ['Sign in', 'Post', 'Track deadlines'],
+    stack: ['React', 'Firebase'],
+    demo: 'https://socioprod-app.web.app/',
+  },
+]
+
+export const skills: { area: string; note: string; items: string[] }[] = [
+  {
+    area: 'Applied AI',
+    note: 'Agents that are checked by code, not trusted by default.',
+    items: ['LLM agents and tool calling', 'LangGraph, LangChain, ReAct', 'Multi-agent orchestration', 'RAG and ChromaDB', 'LLM evaluation and LLM-as-judge', 'Pydantic structured output', 'Prompt engineering', 'PyTorch, TensorFlow', 'Federated learning'],
+  },
+  {
+    area: 'Backend and distributed systems',
+    note: 'The services an AI product actually runs on.',
+    items: ['Python, Java, Go, C/C++, Clojure', 'FastAPI, Spring Boot, Flask', 'Microservices, REST, gRPC, GraphQL', 'Kafka', 'CQRS and event sourcing', 'OAuth2 and JWT', 'PostgreSQL, Redis, MongoDB', 'DynamoDB, EventStoreDB'],
+  },
+  {
+    area: 'Cloud and DevOps',
+    note: 'I teach AWS, and have run it in production.',
+    items: ['AWS (EC2, EKS, S3, Lambda, RDS, SQS)', 'GCP', 'Kubernetes, Helm, Istio', 'Docker', 'Terraform', 'Argo CD, Jenkins, GitHub Actions', 'Prometheus, Grafana, ELK, Dynatrace', 'Linux'],
+  },
+  {
+    area: 'Frontend and ways of working',
+    note: 'Interfaces people can use, shipped by teams that move fast.',
+    items: ['TypeScript, React, Next.js', 'Angular, D3.js', 'TDD', 'Agile and sprint planning', 'Code review and mentoring', 'Cursor, Codex, Copilot'],
+  },
+]
+
+export const projectId = (p: Project) => `project-${p.id ?? p.repo}`
