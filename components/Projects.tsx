@@ -1,79 +1,91 @@
 'use client'
 import Image from 'next/image'
-import { useEffect, useState } from 'react'
-import { featured, projectId } from '@/lib/content'
+import { featured, projectId, type Project } from '@/lib/content'
 import { GITHUB_USER } from '@/lib/github'
 import { External, GitHub } from './Icons'
 
-const INITIAL = 6
+const SHOWCASE = 3
+
+function Links({ p }: { p: Project }) {
+  return (
+    <div className="project-links">
+      {p.repo && (
+        <a className="btn ghost" href={`https://github.com/${GITHUB_USER}/${p.repo}`} target="_blank" rel="noreferrer">
+          <GitHub size={15} /> Code
+        </a>
+      )}
+      {p.demo && (
+        <a className="btn ghost" href={p.demo} target="_blank" rel="noreferrer">
+          <External /> Live demo
+        </a>
+      )}
+    </div>
+  )
+}
+
+function Flow({ steps }: { steps: string[] }) {
+  return (
+    <ol className="flow" aria-label="How it works">
+      {steps.map((s) => (
+        <li key={s}>
+          <span>{s}</span>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+function Media({ p, sizes, priority }: { p: Project; sizes: string; priority?: boolean }) {
+  return (
+    <div className="media" data-ui={p.image.ui ? 'true' : undefined}>
+      <Image src={p.image.src} alt={p.image.alt} fill sizes={sizes} quality={85} priority={priority} />
+      {p.image.ui && <span className="media-tag">Actual UI</span>}
+    </div>
+  )
+}
 
 export function Projects() {
-  const [open, setOpen] = useState(false)
-  const list = open ? featured : featured.slice(0, INITIAL)
-
-  // Links like #project-SocioProd can point at a collapsed project: expand, then scroll to it.
-  useEffect(() => {
-    const reveal = () => {
-      const id = decodeURIComponent(location.hash.slice(1))
-      const i = featured.findIndex((p) => projectId(p) === id)
-      if (i >= INITIAL) {
-        setOpen(true)
-        requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView())
-      }
-    }
-    reveal()
-    window.addEventListener('hashchange', reveal)
-    return () => window.removeEventListener('hashchange', reveal)
-  }, [])
+  const showcase = featured.slice(0, SHOWCASE)
+  const rest = featured.slice(SHOWCASE)
   return (
-    <>
-      <ul className="project-list" data-tour="projects">
-        {list.map((p) => (
-          <li key={projectId(p)} className="project" id={projectId(p)}>
-            <div className="project-meta">
-              <span>{p.year}</span>
-              <span>{p.kind}</span>
-              {p.award && <span className="award">{p.award}</span>}
-            </div>
-            <div>
+    <div data-tour="projects">
+      <ul className="showcase">
+        {showcase.map((p) => (
+          <li key={projectId(p)} id={projectId(p)} className="showcase-item">
+            <Media p={p} sizes="(max-width: 900px) 100vw, 58vw" />
+            <div className="showcase-copy">
+              <p className="meta">
+                <span>{p.kind}</span>
+                <span>{p.year}</span>
+                {p.award && <span className="award">{p.award}</span>}
+              </p>
               <h3>{p.title}</h3>
-              <p className="project-pitch">{p.pitch}</p>
-              <ol className="flow" aria-label="How it works">
-                {p.flow.map((step) => (
-                  <li key={step}>
-                    <span>{step}</span>
-                  </li>
-                ))}
-              </ol>
+              <p className="pitch">{p.pitch}</p>
+              <Flow steps={p.flow} />
               <p className="stack">{p.stack.join(', ')}</p>
-              {p.image && (
-                <div className="project-shot">
-                  <Image src={p.image} alt={`Screenshot of ${p.title}`} width={1040} height={485} sizes="(max-width: 860px) 100vw, 520px" />
-                </div>
-              )}
-            </div>
-            <div className="project-links">
-              {p.repo && (
-                <a className="btn ghost" href={`https://github.com/${GITHUB_USER}/${p.repo}`} target="_blank" rel="noreferrer">
-                  <GitHub size={15} /> Code
-                </a>
-              )}
-              {p.demo && (
-                <a className="btn ghost" href={p.demo} target="_blank" rel="noreferrer">
-                  <External /> Live demo
-                </a>
-              )}
+              <Links p={p} />
             </div>
           </li>
         ))}
       </ul>
-      {featured.length > INITIAL && (
-        <div className="more-row">
-          <button className="btn ghost" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
-            {open ? 'Show fewer projects' : `Show all ${featured.length} highlighted projects`}
-          </button>
-        </div>
-      )}
-    </>
+      <ul className="card-grid">
+        {rest.map((p) => (
+          <li key={projectId(p)} id={projectId(p)} className="card">
+            <Media p={p} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" />
+            <div className="card-body">
+              <p className="meta">
+                <span>{p.kind}</span>
+                <span>{p.year}</span>
+                {p.award && <span className="award">{p.award}</span>}
+              </p>
+              <h3>{p.title}</h3>
+              <p className="pitch">{p.pitch}</p>
+              <p className="stack">{p.stack.join(', ')}</p>
+              <Links p={p} />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }

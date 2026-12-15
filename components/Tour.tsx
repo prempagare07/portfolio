@@ -12,9 +12,9 @@ const STEPS: Step[] = [
     body: 'Each bar is a stretch of school, work or a project, laid out the way an observability tool draws a request. Select any bar to read the details.',
   },
   {
-    target: '#projects .project',
+    target: '#projects .showcase-item',
     title: 'Projects and how they work',
-    body: 'Each highlighted project shows its pipeline from first input to final action, with links to the code and any live demo.',
+    body: 'Each project has its own image, the pipeline it runs from first input to final action, and links to the code and any live demo.',
   },
   {
     target: '[data-tour="explorer"] .explorer-head',

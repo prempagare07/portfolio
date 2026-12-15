@@ -26,51 +26,78 @@ export default async function Home() {
       <Header />
       <main id="main">
         <section className="hero" id="top">
+          <div className="hero-media" aria-hidden="true">
+            <Image
+              src="https://images.unsplash.com/photo-1674027444485-cec3da58eef4"
+              alt=""
+              fill
+              priority
+              quality={85}
+              sizes="100vw"
+            />
+          </div>
+          <div className="wrap hero-inner">
+            <div className="hero-copy">
+              <p className="hero-name">{profile.fullName}</p>
+              <p className="status">{profile.status}</p>
+              <h1>Applied AI engineer building agents that show their work.</h1>
+              <p className="lede">
+                I research NLP and multi-agent LLM systems in my M.S. at Arizona State University, and build LLM agents,
+                retrieval pipelines and evaluation harnesses. Before that I spent three years shipping cloud-native
+                banking services at Infosys, used by banks in 130+ countries, so my agents are checked by code, not
+                trusted by default.
+              </p>
+              <div className="hero-actions">
+                <a className="btn light" href="#projects">See projects</a>
+                <a className="btn outline-light" href="#contact">Get in touch</a>
+                <a className="icon-btn on-dark" href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub">
+                  <GitHub />
+                </a>
+                <a className="icon-btn on-dark" href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+                  <LinkedIn />
+                </a>
+              </div>
+            </div>
+            <aside className="profile-card" aria-label="About Prem">
+              <div className="portrait">
+                <Image src="/images/prem.jpeg" alt="Portrait of Prem Pagare" width={400} height={452} priority />
+              </div>
+              <dl className="facts">
+                <div>
+                  <dt>Focus</dt>
+                  <dd>LLM agents, retrieval, evals</dd>
+                </div>
+                <div>
+                  <dt>Now</dt>
+                  <dd>M.S. Computer Science, Arizona State University</dd>
+                </div>
+                <div>
+                  <dt>Before</dt>
+                  <dd>3 years at EdgeVerve (Infosys)</dd>
+                </div>
+                <div>
+                  <dt>Based in</dt>
+                  <dd>{profile.location}</dd>
+                </div>
+              </dl>
+            </aside>
+          </div>
+        </section>
+
+        <section className="stats" aria-label="Highlights">
+          <div className="wrap stats-row">
+            <div><strong>3+ years</strong><span>building production backends at Infosys</span></div>
+            <div><strong>4.00 GPA</strong><span>M.S. Computer Science, Arizona State University</span></div>
+            <div><strong>LA Hacks 2026</strong><span>winner with Margin, a multi-agent AI assistant</span></div>
+            <div><strong>130+ countries</strong><span>run the banking platform I helped modernize</span></div>
+          </div>
+        </section>
+
+        <section className="glance" aria-labelledby="glance-title">
           <div className="wrap">
-            <div className="hero-top">
-              <div>
-                <p className="status">{profile.status}</p>
-                <h1>Applied AI engineer building agents that show their work.</h1>
-                <p className="lede">
-                  I&apos;m <strong>{profile.fullName}</strong>. I research NLP and multi-agent LLM systems in my M.S. at
-                  Arizona State, and build LLM agents, retrieval pipelines and evaluation harnesses. Before that I spent
-                  three years shipping cloud-native banking services at Infosys, used by banks in 130+ countries, so my
-                  agents are checked by code, not trusted by default.
-                </p>
-                <div className="hero-actions">
-                  <a className="btn" href="#projects">See projects</a>
-                  <a className="btn ghost" href="#contact">Get in touch</a>
-                  <a className="icon-btn" href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub">
-                    <GitHub />
-                  </a>
-                  <a className="icon-btn" href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
-                    <LinkedIn />
-                  </a>
-                </div>
-              </div>
-              <div className="hero-side">
-                <div className="portrait">
-                  <Image src="/images/prem.jpeg" alt="Portrait of Prem Pagare" width={400} height={452} priority />
-                </div>
-                <dl className="facts">
-                  <div>
-                    <dt>Focus</dt>
-                    <dd>LLM agents, retrieval, evals</dd>
-                  </div>
-                  <div>
-                    <dt>Now</dt>
-                    <dd>M.S. CS at Arizona State (4.00 GPA), AWS teaching fellow</dd>
-                  </div>
-                  <div>
-                    <dt>Before</dt>
-                    <dd>3 years at EdgeVerve (Infosys), core banking</dd>
-                  </div>
-                  <div>
-                    <dt>Based in</dt>
-                    <dd>{profile.location}</dd>
-                  </div>
-                </dl>
-              </div>
+            <div className="section-head">
+              <h2 id="glance-title">Career at a glance</h2>
+              <p>School, work and recent projects drawn as one trace. Select any bar to jump to the details.</p>
             </div>
             <Trace />
           </div>
@@ -80,7 +107,7 @@ export default async function Home() {
           <div className="wrap">
             <div className="section-head">
               <h2 id="work-title">Career</h2>
-              <p>A computer science degree in India, three years shipping production microservices at EdgeVerve, and now multi-agent LLM research and AWS teaching at ASU.</p>
+              <p>A computer science degree in India, three years shipping production microservices at EdgeVerve, and now multi-agent LLM research and AWS teaching at Arizona State University.</p>
             </div>
             <ol className="career-list" reversed>
               {career.map((c) => (
