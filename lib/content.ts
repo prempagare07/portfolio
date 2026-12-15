@@ -1,6 +1,6 @@
 export const profile = {
-  name: 'Prem Pagare',
-  fullName: 'Prem Mahendra Pagare',
+  name: 'PREM PAGARE',
+  fullName: 'PREM MAHENDRA PAGARE',
   role: 'Applied AI engineer',
   focus: 'LLM agents, retrieval and evaluation, on backends built for production',
   location: 'Tempe, Arizona (open to relocation)',
@@ -113,13 +113,15 @@ export type Project = {
   flow: string[]
   stack: string[]
   demo?: string
-  image?: string
+  /** Real screenshots set ui: true. Photos come from Unsplash. */
+  image: { src: string; alt: string; ui?: boolean }
 }
 
 /** Hand-written highlights. Everything else on GitHub is listed live below these. */
 export const featured: Project[] = [
   {
     repo: 'way-out',
+    image: { src: 'https://images.unsplash.com/photo-1615092296061-e2ccfeb2f3d6', alt: 'Wildfire burning across a hillside at dusk' },
     title: 'Way Out',
     year: '2026',
     kind: 'Voice AI platform',
@@ -129,6 +131,7 @@ export const featured: Project[] = [
   },
   {
     repo: 'soc-triage-agent',
+    image: { src: 'https://images.unsplash.com/photo-1662638600476-d563fffbb072', alt: 'A desk with several monitors in a dark operations room' },
     title: 'SOC alert-triage agent',
     year: '2026',
     kind: 'Agentic AI',
@@ -138,6 +141,7 @@ export const featured: Project[] = [
   },
   {
     repo: 'margin',
+    image: { src: 'https://images.unsplash.com/photo-1435527173128-983b87201f4d', alt: 'An open monthly planner on a wooden desk' },
     title: 'Margin',
     year: '2026',
     kind: 'Multi-agent system',
@@ -148,6 +152,7 @@ export const featured: Project[] = [
   },
   {
     repo: 'Adaptive-Context-for-LLM-Based-Software-Debugging',
+    image: { src: 'https://images.unsplash.com/photo-1518773553398-650c184e0bb3', alt: 'A monitor showing source code' },
     title: 'Adaptive context for LLM debugging',
     year: '2026',
     kind: 'LLM research',
@@ -157,6 +162,7 @@ export const featured: Project[] = [
   },
   {
     repo: 'jobpilot',
+    image: { src: 'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d', alt: 'A person working on a laptop' },
     title: 'JobPilot',
     year: '2026',
     kind: 'AI automation',
@@ -166,6 +172,7 @@ export const featured: Project[] = [
   },
   {
     repo: 'Cloudflare_Assignment',
+    image: { src: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31', alt: 'Network cables in a data center' },
     title: 'Serverless AI chat assistant',
     year: '2025',
     kind: 'LLM app',
@@ -175,6 +182,7 @@ export const featured: Project[] = [
   },
   {
     id: 'elastic-face-recognition',
+    image: { src: 'https://images.unsplash.com/photo-1695902173528-0b15104c4554', alt: 'Close-up portrait of a face against a dark background' },
     title: 'Elastic face recognition service',
     year: '2026',
     kind: 'ML systems on AWS',
@@ -184,6 +192,7 @@ export const featured: Project[] = [
   },
   {
     id: 'federated-learning-iot',
+    image: { src: 'https://images.unsplash.com/photo-1555664424-778a1e5e1b48', alt: 'A circuit board seen from above' },
     title: 'Federated learning on AWS IoT edge',
     year: '2026',
     kind: 'Distributed ML',
@@ -193,6 +202,7 @@ export const featured: Project[] = [
   },
   {
     repo: 'movie-recommendation-system',
+    image: { src: 'https://images.unsplash.com/photo-1485095329183-d0797cdc5676', alt: 'An audience in a dark cinema facing the screen' },
     title: 'Production-scale movie recommendation',
     year: '2025',
     kind: 'ML systems',
@@ -202,6 +212,7 @@ export const featured: Project[] = [
   },
   {
     repo: 'slt-sgd-generalization',
+    image: { src: 'https://images.unsplash.com/photo-1635372722656-389f87a941b7', alt: 'A blackboard covered in equations' },
     title: 'Do generalization bounds track SGD?',
     year: '2026',
     kind: 'Research',
@@ -211,6 +222,7 @@ export const featured: Project[] = [
   },
   {
     repo: 'Urban-Flood-Mitigation',
+    image: { src: 'https://images.unsplash.com/photo-1772729489726-fa06d98b7181', alt: 'A car driving through a flooded city street' },
     title: 'Urban flood mitigation',
     year: '2025',
     kind: 'Geospatial ML',
@@ -220,6 +232,7 @@ export const featured: Project[] = [
   },
   {
     repo: 'Expense-Tracker-Prod',
+    image: { src: 'https://images.unsplash.com/photo-1772588627342-5ec373e236d8', alt: 'Hands holding receipts beside a calculator and laptop' },
     title: 'ASU expense tracker',
     year: '2026',
     kind: 'Frontend',
@@ -236,7 +249,7 @@ export const featured: Project[] = [
     flow: ['Draw walls', 'Pick algorithm', 'Animate search'],
     stack: ['JavaScript'],
     demo: 'https://practical-benz-8a0ad1.netlify.app/',
-    image: '/images/pathfinder.png',
+    image: { src: '/images/pathfinder.png', alt: 'Pathfinding visualizer showing a search across a grid', ui: true },
   },
   {
     repo: 'SortingVisualizer-master',
@@ -247,10 +260,11 @@ export const featured: Project[] = [
     flow: ['Shuffle', 'Pick algorithm', 'Animate swaps'],
     stack: ['JavaScript'],
     demo: 'https://wonderful-ptolemy-bed097.netlify.app/',
-    image: '/images/sorting.png',
+    image: { src: '/images/sorting.png', alt: 'Sorting visualizer mid-sort with colored bars', ui: true },
   },
   {
     repo: 'SocialMedia-Productivity_App-master',
+    image: { src: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c', alt: 'A team working together on laptops' },
     title: 'SocioProd',
     year: '2021',
     kind: 'Full-stack',

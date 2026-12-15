@@ -38,7 +38,10 @@ export function Header() {
   return (
     <header className="site-header" data-scrolled={scrolled}>
       <div className="wrap header-row">
-        <a className="brand" href="#top">Prem Pagare</a>
+        <a className="brand" href="#top" aria-label="Prem Pagare, back to top">
+          <span className="logo" aria-hidden="true">PP</span>
+          <span className="brand-name">PREM PAGARE</span>
+        </a>
         <nav className="nav" aria-label="Sections">
           {links.map((l) => (
             <a key={l.href} href={l.href} aria-current={active === l.href ? 'true' : undefined}>
