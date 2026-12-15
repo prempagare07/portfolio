@@ -23,7 +23,7 @@ export type Span = {
   summary: string
   points: string[]
   /** Organization logo in /public/logos, shown on a white tile. */
-  logo: { src: string; alt: string; wide?: boolean }
+  logo: { src: string; alt: string; wide?: boolean; full?: boolean }
   /** One headline number for the role. */
   metric: { value: string; label: string }
   tags: string[]
@@ -58,7 +58,7 @@ export const career: Span[] = [
     start: '2026-04',
     end: '2026-08',
     summary: 'Built a multi-agent LLM system that explains why business processes fail and what would fix them.',
-    logo: { src: '/logos/asu.png', alt: 'Arizona State University logo', wide: true },
+    logo: { src: '/logos/visa-lab.png', alt: 'VISA Research Laboratory logo', full: true },
     metric: { value: '7', label: 'tool-calling APIs' },
     tags: ['Python', 'LangGraph', 'ReAct', 'Pydantic', 'LLM-as-judge', 'Multi-agent'],
     points: [
