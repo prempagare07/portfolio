@@ -35,8 +35,8 @@ export function Contact() {
       <div>
         <h2>Let&apos;s talk</h2>
         <p className="intro">
-          I&apos;m looking for software engineering internships and co-ops in backend, cloud and AI infrastructure.
-          If you&apos;re hiring, building something interesting, or just want to compare notes on distributed systems, write to me.
+          I&apos;m looking for applied AI and ML engineering internships and co-ops, and backend roles on AI products.
+          If you&apos;re hiring, building something interesting, or just want to compare notes on LLM agents, write to me.
         </p>
         <ul className="contact-links">
           <li>

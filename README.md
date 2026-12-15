@@ -1,4 +1,4 @@
-# Prem Pagare, portfolio
+# Prem Pagare, applied AI engineer: portfolio
 
 Personal site built with Next.js 16 (App Router, TypeScript) and deployed on Vercel.
 

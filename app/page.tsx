@@ -30,11 +30,12 @@ export default async function Home() {
             <div className="hero-top">
               <div>
                 <p className="status">{profile.status}</p>
-                <h1>Backend systems that hold up, and AI agents that show their work.</h1>
+                <h1>Applied AI engineer building agents that show their work.</h1>
                 <p className="lede">
-                  I&apos;m <strong>{profile.fullName}</strong>, a software engineer and M.S. Computer Science student at
-                  Arizona State University. I&apos;ve shipped cloud-native banking microservices used in 130+ countries, and
-                  now build agentic systems that are checked by code rather than trusted by default.
+                  I&apos;m <strong>{profile.fullName}</strong>, an M.S. Computer Science student at Arizona State University.
+                  I build LLM agents, retrieval pipelines and evaluation harnesses, and I bring the production backend
+                  experience of shipping banking microservices used in 130+ countries. My agents are checked by code, not
+                  trusted by default.
                 </p>
                 <div className="hero-actions">
                   <a className="btn" href="#projects">See projects</a>
@@ -52,6 +53,10 @@ export default async function Home() {
                   <Image src="/images/prem.jpeg" alt="Portrait of Prem Pagare" width={400} height={452} priority />
                 </div>
                 <dl className="facts">
+                  <div>
+                    <dt>Focus</dt>
+                    <dd>LLM agents, retrieval, evals</dd>
+                  </div>
                   <div>
                     <dt>Now</dt>
                     <dd>M.S. CS, Arizona State, graduating May 2027</dd>
@@ -75,7 +80,7 @@ export default async function Home() {
           <div className="wrap">
             <div className="section-head">
               <h2 id="work-title">Career</h2>
-              <p>Four years of computer science in India, a year modernizing core banking at EdgeVerve, and now graduate school at ASU.</p>
+              <p>A computer science degree in India, a year shipping production microservices at EdgeVerve, and now graduate work in applied AI at ASU.</p>
             </div>
             <ol className="career-list" reversed>
               {[...career].reverse().map((c) => (
@@ -102,7 +107,7 @@ export default async function Home() {
           <div className="wrap">
             <div className="section-head">
               <h2 id="projects-title">Projects</h2>
-              <p>Agentic AI, distributed backends, research and a few early favorites. Each one shows the path its data takes.</p>
+              <p>Mostly applied AI: agents, retrieval and evaluation, plus the backends that run them and a few early favorites. Each one shows the path its data takes.</p>
             </div>
             <Projects />
             <div id="repos">

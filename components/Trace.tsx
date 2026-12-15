@@ -42,7 +42,7 @@ export function Trace() {
           spans <b>{rows.length}</b>
         </span>
         <span>
-          status <b>open to SWE internships and co-ops</b>
+          role <b>applied AI engineer</b>
         </span>
         <span className="trace-legend" aria-hidden="true">
           <span style={{ ['--c' as string]: 'var(--teal)' }}>school</span>

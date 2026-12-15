@@ -12,10 +12,10 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://prempagare.vercel.a
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: `${profile.name}, software engineer`,
-  description: `${profile.fullName}: software engineer working on ${profile.focus.toLowerCase()}. M.S. Computer Science at Arizona State University.`,
+  title: `${profile.name}, applied AI engineer`,
+  description: `${profile.fullName}: applied AI engineer working on ${profile.focus.toLowerCase()}. M.S. Computer Science at Arizona State University.`,
   openGraph: {
-    title: `${profile.name}, software engineer`,
+    title: `${profile.name}, applied AI engineer`,
     description: profile.focus,
     type: 'website',
     images: ['/images/prem.jpeg'],
