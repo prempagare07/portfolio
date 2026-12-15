@@ -3,7 +3,7 @@ export const profile = {
   fullName: 'Prem Mahendra Pagare',
   role: 'Applied AI engineer',
   focus: 'LLM agents, retrieval and evaluation, on backends built for production',
-  location: 'Tempe, Arizona',
+  location: 'Tempe, Arizona (open to relocation)',
   status: 'Looking for applied AI and ML engineering internships and co-ops',
   email: 'prem.pagare2000@gmail.com',
   github: 'https://github.com/prempagare07',
@@ -14,45 +14,45 @@ export const profile = {
 
 export type Span = {
   id: string
-  kind: 'education' | 'work' | 'now'
+  kind: 'education' | 'work'
   title: string
   org: string
   place: string
   start: string // YYYY-MM
-  end: string // YYYY-MM
+  end: string // YYYY-MM, or 'present'
   summary: string
   points: string[]
 }
 
+/** Newest first. */
 export const career: Span[] = [
   {
-    id: 'vnit',
-    kind: 'education',
-    title: 'B.S., Computer Science',
-    org: 'Visvesvaraya National Institute of Technology',
-    place: 'Nagpur, India',
-    start: '2018-07',
-    end: '2022-05',
-    summary: 'Algorithms, operating systems, networks, distributed systems and security.',
+    id: 'aws-teaching',
+    kind: 'work',
+    title: 'Teaching Fellow, AWS Cloud',
+    org: 'ASU Learning Enterprise',
+    place: 'Tempe, Arizona',
+    start: '2026-05',
+    end: 'present',
+    summary: 'Teach AWS cloud fundamentals to students preparing for the AWS Certified Cloud Practitioner exam.',
     points: [
-      'Event coordinator for AXIS, central India\'s largest technical festival (25,000+ participants).',
+      'Lead weekly recitations for 60+ students covering IAM, VPC, EC2, Lambda, S3, RDS, DynamoDB and CloudWatch.',
+      'Run hands-on labs that deploy full-stack AWS apps, and help students debug real IAM and VPC networking issues.',
+      'Grade and give feedback in online cloud systems courses with 200 to 1,000+ learners.',
     ],
   },
   {
-    id: 'edgeverve',
+    id: 'visa-research',
     kind: 'work',
-    title: 'Member of Technical Staff',
-    org: 'EdgeVerve Systems (Infosys)',
-    place: 'Bangalore, India',
-    start: '2022-07',
-    end: '2023-07',
-    summary: 'Moved the Finacle core banking platform, used by banks in 130+ countries, to a containerized cloud-native architecture.',
+    title: 'Research Aide',
+    org: 'VISA Research Lab, Arizona State University',
+    place: 'Tempe, Arizona',
+    start: '2026-04',
+    end: '2026-08',
+    summary: 'Built a multi-agent LLM system that explains why business processes fail and what would fix them.',
     points: [
-      'Built 4 RESTful microservices and 2 internal libraries in Java, Clojure and Spring Boot on Docker and Kubernetes, test-first.',
-      'Secured service traffic with JWT/OAuth2, ABAC, mTLS through the Istio service mesh, and Kyverno policies.',
-      'Implemented CQRS and event sourcing on EventStoreDB and Kafka: 99.99% event durability and 30% faster state recovery.',
-      'Automated CI/CD with SAST, SCA and DAST gates plus an ELK, Prometheus and Grafana stack: 63% fewer critical deployment failures, 25% more frequent releases.',
-      'Brought GenAI developer tools (Cursor, Copilot) into the team workflow, raising productivity by about 60%.',
+      'Designed agents in Python with LangGraph, ReAct and Pydantic, using 7 tool-calling APIs for root-cause analysis, what-if simulation and ranked fixes, evaluated with LLM-as-judge.',
+      'Built a stateful digital twin of a real business process from BPIC 2020 event logs, with 5 indexed data stores and anomaly detection, so every agent answer is grounded in real event-log statistics instead of hallucinated.',
     ],
   },
   {
@@ -63,15 +63,49 @@ export const career: Span[] = [
     place: 'Tempe, Arizona',
     start: '2025-08',
     end: '2027-05',
-    summary: 'Focused on agentic AI, LLM systems and statistical learning theory, alongside distributed systems and cloud computing.',
+    summary: 'Research in NLP and multi-agent LLM systems. GPA 4.00.',
     points: [
-      'Built a SOC alert-triage agent that must defend each verdict with quoted log evidence (Agentic AI capstone).', 'Researched adaptive context management for LLM-based debugging, and whether generalization bounds track SGD.',
+      'Coursework: Agentic AI, NLP, Statistical Machine Learning, Data Mining, Cloud Computing, Data Processing at Scale.',
+      'Built a SOC alert-triage agent that must defend each verdict with quoted log evidence (Agentic AI capstone).',
+    ],
+  },
+  {
+    id: 'edgeverve',
+    kind: 'work',
+    title: 'Member of Technical Staff',
+    org: 'EdgeVerve Systems (Infosys)',
+    place: 'Bangalore, India',
+    start: '2022-07',
+    end: '2025-08',
+    summary: 'Helped move Finacle core banking, used by leading banks in 130+ countries, from a legacy monolith to cloud-native SaaS.',
+    points: [
+      'Designed 4 RESTful microservices and 2 internal libraries in Java, Clojure and Spring Boot on Docker and Kubernetes, test-first, and secured service traffic with JWT/OAuth2, ABAC and mTLS on an Istio service mesh.',
+      'Implemented CQRS and event sourcing on EventStoreDB and Kafka: 99.99% event durability, 30% faster state recovery and immutable audit logs.',
+      'Cut critical deployment failures by 63% and sped up releases by 25% by automating CI/CD with SAST, SCA and DAST scans and ELK observability (Jenkins, GitHub Actions, Argo CD, Prometheus, Grafana).',
+      'Used AI coding tools (Cursor, Copilot) daily for about 2x productivity, and led peer code reviews and technical docs.',
+      'Mentored 8+ junior engineers, led sprint planning and releases, and earned the "Crusader of the Team" award.',
+    ],
+  },
+  {
+    id: 'vnit',
+    kind: 'education',
+    title: 'B.Tech., Computer Science and Engineering',
+    org: 'Visvesvaraya National Institute of Technology',
+    place: 'Nagpur, India',
+    start: '2018-07',
+    end: '2022-05',
+    summary: 'Data structures and algorithms, operating systems, distributed systems and computer networks.',
+    points: [
+      'Coordinated AXIS, central India\'s largest technical festival, with 30+ events and 25,000+ participants.',
     ],
   },
 ]
 
 export type Project = {
-  repo: string
+  /** GitHub repo name. Omit for work without a public repo, and set id instead. */
+  repo?: string
+  id?: string
+  award?: string
   title: string
   year: string
   kind: string
@@ -107,9 +141,10 @@ export const featured: Project[] = [
     title: 'Margin',
     year: '2026',
     kind: 'Multi-agent system',
-    pitch: 'An AI chief of staff for students: a morning SMS brief, a week planner that writes to Google Calendar after approval, and inbox triage across Gmail, Slack and Canvas.',
+    award: 'Winner, LA Hacks 2026',
+    pitch: 'A five-agent AI chief of staff for students. I built the orchestrator that plans the week, triages email and Slack, and sends a daily SMS brief, with every calendar write held for approval.',
     flow: ['Orchestrator', 'Academic agent', 'Inbox agent', 'Planner agent', 'Approval-first writes'],
-    stack: ['Python', 'uAgents', 'Agentverse', 'Google APIs', 'Stripe'],
+    stack: ['Python', 'LangGraph', 'FastAPI', 'Fetch.ai uAgents', 'Google APIs', 'Stripe'],
   },
   {
     repo: 'Adaptive-Context-for-LLM-Based-Software-Debugging',
@@ -137,6 +172,24 @@ export const featured: Project[] = [
     pitch: 'A real-time chat assistant built entirely on Cloudflare: WebSockets on Workers, conversation memory in Durable Objects and Llama 3.3 70B on Workers AI.',
     flow: ['Pages UI', 'Worker API', 'Durable Object memory', 'Workers AI'],
     stack: ['TypeScript', 'Cloudflare Workers', 'Durable Objects', 'Workers AI'],
+  },
+  {
+    id: 'elastic-face-recognition',
+    title: 'Elastic face recognition service',
+    year: '2026',
+    kind: 'ML systems on AWS',
+    pitch: 'A face recognition service that handles 1,000+ concurrent requests at under 3 seconds each, with a custom autoscaler that grows from 0 to 15 EC2 instances and back.',
+    flow: ['Upload', 'SQS queue', 'Autoscaled PyTorch workers', 'Results in DynamoDB'],
+    stack: ['Python', 'Flask', 'PyTorch', 'AWS EC2', 'S3', 'SQS', 'DynamoDB'],
+  },
+  {
+    id: 'federated-learning-iot',
+    title: 'Federated learning on AWS IoT edge',
+    year: '2026',
+    kind: 'Distributed ML',
+    pitch: 'Trained a CNN across 10 distributed edge workers to 97%+ accuracy in 5 rounds, without ever moving the training data to a central server.',
+    flow: ['Edge workers train', 'Send weights over MQTT', 'Aggregate', 'Broadcast new model'],
+    stack: ['Python', 'AWS Greengrass', 'Lambda', 'EC2', 'S3', 'MQTT'],
   },
   {
     repo: 'movie-recommendation-system',
@@ -212,21 +265,23 @@ export const skills: { area: string; note: string; items: string[] }[] = [
   {
     area: 'Applied AI',
     note: 'Agents that are checked by code, not trusted by default.',
-    items: ['LLM agents and tool use', 'Multi-agent orchestration', 'Retrieval and context engineering', 'Evaluation harnesses and benchmarks', 'Structured output and validation', 'Voice agents', 'Claude, Llama and Workers AI', 'MLflow and A/B testing', 'scikit-learn, NumPy'],
+    items: ['LLM agents and tool calling', 'LangGraph, LangChain, ReAct', 'Multi-agent orchestration', 'RAG and ChromaDB', 'LLM evaluation and LLM-as-judge', 'Pydantic structured output', 'Prompt engineering', 'PyTorch, TensorFlow', 'Federated learning'],
   },
   {
     area: 'Backend and distributed systems',
     note: 'The services an AI product actually runs on.',
-    items: ['Python', 'FastAPI', 'Java', 'Spring Boot', 'Go', 'Kafka', 'CQRS and event sourcing', 'REST API design', 'PostgreSQL', 'MongoDB and vector search', 'Elasticsearch'],
+    items: ['Python, Java, Go, C/C++, Clojure', 'FastAPI, Spring Boot, Flask', 'Microservices, REST, gRPC, GraphQL', 'Kafka', 'CQRS and event sourcing', 'OAuth2 and JWT', 'PostgreSQL, Redis, MongoDB', 'DynamoDB, EventStoreDB'],
   },
   {
     area: 'Cloud and DevOps',
-    note: 'From a Dockerfile to a multi-region rollout.',
-    items: ['AWS (EC2, S3, EKS, Lambda, IAM)', 'Docker', 'Kubernetes', 'Istio', 'Terraform', 'Cloudflare Workers', 'GitHub Actions', 'Jenkins', 'Argo CD', 'Prometheus', 'Grafana', 'ELK'],
+    note: 'I teach AWS, and have run it in production.',
+    items: ['AWS (EC2, EKS, S3, Lambda, RDS, SQS)', 'GCP', 'Kubernetes, Helm, Istio', 'Docker', 'Terraform', 'Argo CD, Jenkins, GitHub Actions', 'Prometheus, Grafana, ELK, Dynatrace', 'Linux'],
   },
   {
-    area: 'Frontend',
-    note: 'Interfaces people can actually use.',
-    items: ['TypeScript', 'React', 'Next.js', 'Angular', 'D3.js', 'HTML and CSS'],
+    area: 'Frontend and ways of working',
+    note: 'Interfaces people can use, shipped by teams that move fast.',
+    items: ['TypeScript, React, Next.js', 'Angular, D3.js', 'TDD', 'Agile and sprint planning', 'Code review and mentoring', 'Cursor, Codex, Copilot'],
   },
 ]
+
+export const projectId = (p: Project) => `project-${p.id ?? p.repo}`

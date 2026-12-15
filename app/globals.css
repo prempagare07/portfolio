@@ -1238,3 +1238,11 @@ section {
     display: none;
   }
 }
+.project-meta .award {
+  color: var(--amber);
+}
+@media (max-width: 640px) {
+  .trace-label .sub {
+    display: none;
+  }
+}

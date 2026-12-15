@@ -13,6 +13,10 @@ describe('time helpers', () => {
   it('positions a span on a window as percentages', () => {
     expect(position('2020-01', '2021-01', '2019-01', '2023-01')).toEqual({ left: 25, width: 25 })
   })
+  it('treats present as the current month', () => {
+    expect(formatRange('2026-05', 'present')).toBe('May 2026 to present')
+    expect(duration('2026-05', 'present', new Date('2026-12-15'))).toBe('7m')
+  })
   it('formats a readable range', () => {
     expect(formatRange('2025-08', '2027-05')).toBe('Aug 2025 to May 2027')
   })

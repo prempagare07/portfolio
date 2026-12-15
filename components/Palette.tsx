@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { featured, profile } from '@/lib/content'
+import { featured, profile, projectId } from '@/lib/content'
 import { EVENTS, copyEmail, startTour, toggleTheme } from '@/lib/events'
 
 type Item = { label: string; group: string; run: () => void }
@@ -22,7 +22,7 @@ export function Palette() {
       { label: 'All GitHub repositories', group: 'Section', run: go('repos') },
       { label: 'Skills', group: 'Section', run: go('skills') },
       { label: 'Contact', group: 'Section', run: go('contact') },
-      ...featured.map((p) => ({ label: p.title, group: 'Project', run: go(`project-${p.repo}`) })),
+      ...featured.map((p) => ({ label: p.title, group: 'Project', run: go(projectId(p)) })),
       { label: 'Copy email address', group: 'Action', run: () => copyEmail(profile.email) },
       { label: 'Open GitHub profile', group: 'Link', run: () => window.open(profile.github, '_blank', 'noopener') },
       { label: 'Open LinkedIn profile', group: 'Link', run: () => window.open(profile.linkedin, '_blank', 'noopener') },

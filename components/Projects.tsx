@@ -1,7 +1,7 @@
 'use client'
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
-import { featured } from '@/lib/content'
+import { featured, projectId } from '@/lib/content'
 import { GITHUB_USER } from '@/lib/github'
 import { External, GitHub } from './Icons'
 
@@ -15,7 +15,7 @@ export function Projects() {
   useEffect(() => {
     const reveal = () => {
       const id = decodeURIComponent(location.hash.slice(1))
-      const i = featured.findIndex((p) => `project-${p.repo}` === id)
+      const i = featured.findIndex((p) => projectId(p) === id)
       if (i >= INITIAL) {
         setOpen(true)
         requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView())
@@ -29,10 +29,11 @@ export function Projects() {
     <>
       <ul className="project-list" data-tour="projects">
         {list.map((p) => (
-          <li key={p.repo} className="project" id={`project-${p.repo}`}>
+          <li key={projectId(p)} className="project" id={projectId(p)}>
             <div className="project-meta">
               <span>{p.year}</span>
               <span>{p.kind}</span>
+              {p.award && <span className="award">{p.award}</span>}
             </div>
             <div>
               <h3>{p.title}</h3>
@@ -52,9 +53,11 @@ export function Projects() {
               )}
             </div>
             <div className="project-links">
-              <a className="btn ghost" href={`https://github.com/${GITHUB_USER}/${p.repo}`} target="_blank" rel="noreferrer">
-                <GitHub size={15} /> Code
-              </a>
+              {p.repo && (
+                <a className="btn ghost" href={`https://github.com/${GITHUB_USER}/${p.repo}`} target="_blank" rel="noreferrer">
+                  <GitHub size={15} /> Code
+                </a>
+              )}
               {p.demo && (
                 <a className="btn ghost" href={p.demo} target="_blank" rel="noreferrer">
                   <External /> Live demo

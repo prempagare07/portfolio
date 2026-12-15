@@ -16,7 +16,7 @@ import { formatRange } from '@/lib/time'
 // Rebuild the page at most every 6 hours so the GitHub list stays fresh.
 export const revalidate = 21600
 
-const kindColor = { education: 'var(--teal)', work: 'var(--amber)', now: 'var(--cobalt)' } as const
+const kindColor = { education: 'var(--teal)', work: 'var(--amber)' } as const
 
 export default async function Home() {
   const { repos, live } = await getRepos()
@@ -32,10 +32,10 @@ export default async function Home() {
                 <p className="status">{profile.status}</p>
                 <h1>Applied AI engineer building agents that show their work.</h1>
                 <p className="lede">
-                  I&apos;m <strong>{profile.fullName}</strong>, an M.S. Computer Science student at Arizona State University.
-                  I build LLM agents, retrieval pipelines and evaluation harnesses, and I bring the production backend
-                  experience of shipping banking microservices used in 130+ countries. My agents are checked by code, not
-                  trusted by default.
+                  I&apos;m <strong>{profile.fullName}</strong>. I research NLP and multi-agent LLM systems in my M.S. at
+                  Arizona State, and build LLM agents, retrieval pipelines and evaluation harnesses. Before that I spent
+                  three years shipping cloud-native banking services at Infosys, used by banks in 130+ countries, so my
+                  agents are checked by code, not trusted by default.
                 </p>
                 <div className="hero-actions">
                   <a className="btn" href="#projects">See projects</a>
@@ -59,11 +59,11 @@ export default async function Home() {
                   </div>
                   <div>
                     <dt>Now</dt>
-                    <dd>M.S. CS, Arizona State, graduating May 2027</dd>
+                    <dd>M.S. CS at Arizona State (4.00 GPA), AWS teaching fellow</dd>
                   </div>
                   <div>
                     <dt>Before</dt>
-                    <dd>EdgeVerve (Infosys), core banking platform</dd>
+                    <dd>3 years at EdgeVerve (Infosys), core banking</dd>
                   </div>
                   <div>
                     <dt>Based in</dt>
@@ -80,10 +80,10 @@ export default async function Home() {
           <div className="wrap">
             <div className="section-head">
               <h2 id="work-title">Career</h2>
-              <p>A computer science degree in India, a year shipping production microservices at EdgeVerve, and now graduate work in applied AI at ASU.</p>
+              <p>A computer science degree in India, three years shipping production microservices at EdgeVerve, and now multi-agent LLM research and AWS teaching at ASU.</p>
             </div>
             <ol className="career-list" reversed>
-              {[...career].reverse().map((c) => (
+              {career.map((c) => (
                 <li key={c.id} id={`career-${c.id}`} className="career-item">
                   <div className="career-when" style={{ ['--c' as string]: kindColor[c.kind] }}>
                     <div>{formatRange(c.start, c.end)}</div>
@@ -111,7 +111,7 @@ export default async function Home() {
             </div>
             <Projects />
             <div id="repos">
-              <RepoExplorer repos={repos} live={live} featured={featured.map((f) => f.repo)} />
+              <RepoExplorer repos={repos} live={live} featured={featured.flatMap((f) => (f.repo ? [f.repo] : []))} />
             </div>
           </div>
         </section>

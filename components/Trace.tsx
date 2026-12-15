@@ -1,28 +1,29 @@
 import { career } from '@/lib/content'
-import { duration, nowYm, position } from '@/lib/time'
+import { duration, nowYm, position, resolve } from '@/lib/time'
 
 const FROM = '2018-01'
 const TO = '2027-09'
 
 type Row = { label: string; sub?: string; start: string; end: string; color: string; href: string; depth: number }
 
-const kindColor = { education: 'var(--teal)', work: 'var(--amber-bar)', now: 'var(--cobalt)' } as const
+const kindColor = { education: 'var(--teal)', work: 'var(--amber-bar)' } as const
 
 // Project spans nested under the current degree. Dates are approximate (from commit activity).
 const children: Row[] = [
-  { label: 'adaptive-context', start: '2026-08', end: '2026-11', color: 'var(--cobalt)', href: '#project-Adaptive-Context-for-LLM-Based-Software-Debugging', depth: 2 },
+  { label: 'margin', sub: ' LA Hacks win', start: '2026-04', end: '2026-05', color: 'var(--cobalt)', href: '#project-margin', depth: 2 },
   { label: 'soc-triage-agent', start: '2026-09', end: '2026-12', color: 'var(--cobalt)', href: '#project-soc-triage-agent', depth: 2 },
   { label: 'way-out', start: '2026-11', end: '2026-12', color: 'var(--cobalt)', href: '#project-way-out', depth: 2 },
 ]
 
 export function Trace() {
   const now = nowYm()
-  const rows: Row[] = career.flatMap((s) => {
+  const chronological = [...career].sort((x, y) => x.start.localeCompare(y.start))
+  const rows: Row[] = chronological.flatMap((s) => {
     const row: Row = {
-      label: `${s.id}`,
+      label: s.id,
       sub: s.kind === 'work' ? ' work' : ' school',
       start: s.start,
-      end: s.end,
+      end: resolve(s.end),
       color: kindColor[s.kind],
       href: `#career-${s.id}`,
       depth: 0,
