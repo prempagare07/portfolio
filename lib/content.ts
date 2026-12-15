@@ -92,7 +92,7 @@ export const career: Span[] = [
     start: '2022-07',
     end: '2025-08',
     summary: 'Helped move Finacle core banking, used by leading banks in 130+ countries, from a legacy monolith to cloud-native SaaS.',
-    logo: { src: '/logos/infosys.png', alt: 'Infosys logo', wide: true },
+    logo: { src: '/logos/edgeverve.png', alt: 'EdgeVerve logo' },
     metric: { value: '63%', label: 'fewer failed deployments' },
     tags: ['Java', 'Spring Boot', 'Kafka', 'Kubernetes', 'Istio', 'CQRS'],
     points: [
