@@ -114,7 +114,7 @@ export default async function Home() {
               {career.map((c) => (
                 <li key={c.id} id={`career-${c.id}`} className="career-item" style={{ ['--c' as string]: kindColor[c.kind] }}>
                   <div className="career-rail" aria-hidden="true">
-                    <span className={`org-logo${c.logo.wide ? ' wide' : ''}`}>
+                    <span className={`org-logo${c.logo.wide ? ' wide' : ''}${c.logo.full ? ' full' : ''}`}>
                       <Image src={c.logo.src} alt="" width={96} height={96} />
                     </span>
                   </div>
